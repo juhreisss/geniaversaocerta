@@ -1,0 +1,510 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #d9d9d9;
+}
+
+/* CONTAINER */
+.chat-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* =========================================================
+   SIDEBAR REESTRUTURADA
+========================================================= */
+.sidebar {
+  background: linear-gradient(180deg, #131c2f 0%, #071226 100%);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, .05);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+/* MENU ABERTO */
+.sidebar.expanded {
+  width: 305px;
+}
+
+/* MENU FECHADO */
+.sidebar.collapsed {
+  width: 88px;
+  min-width: 88px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   HEADER AJUSTADO
+========================================================= */
+.sidebar-header {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar.collapsed .sidebar-header {
+  padding: 18px 0;
+  justify-content: center;
+}
+
+.sidebar.collapsed .logo-area {
+  justify-content: center;
+  width: 100%;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.robot-icon-container {
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.sidebar-robot-img {
+  width: 52px; 
+  height: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-name {
+  color: white;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   BOTÃO MENU
+========================================================= */
+.menu-toggle-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* =========================================================
+   CONTENT & BOTÕES
+========================================================= */
+.sidebar-content {
+  flex: 1;
+  padding: 10px 14px;
+  overflow-y: auto;
+}
+
+.sidebar-content::-webkit-scrollbar {
+  width: 0px;
+}
+
+.menu-section {
+  margin-top: 26px;
+}
+
+.sidebar.collapsed .menu-section {
+  margin-top: 20px;
+}
+
+.section-title {
+  color: #7d8797;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-left: 10px;
+}
+
+.sidebar-action-btn,
+.sidebar-menu-item {
+  width: 100%;
+  height: 58px;
+  border: none;
+  background: transparent;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: .2s;
+  margin-bottom: 8px;
+}
+
+.sidebar-action-btn:hover,
+.sidebar-menu-item:hover {
+  background: rgba(255, 255, 255, .05);
+}
+
+.sidebar-menu-item.active {
+  background: #2a3347;
+}
+
+.menu-icon-wrapper {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-icon-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.menu-text {
+  color: white;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.historico-text {
+  white-space: nowrap;
+}
+
+.sidebar.collapsed .menu-text,
+.sidebar.collapsed .section-title,
+.sidebar.collapsed .brand-name,
+.sidebar.collapsed .user-name {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-action-btn,
+.sidebar.collapsed .sidebar-menu-item {
+  justify-content: center;
+  padding: 0;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sidebar.collapsed .sidebar-footer {
+  justify-content: center;
+  padding: 18px 0;
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #5368ff;
+  color: white;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-name {
+  color: white;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   MAIN CHAT & MESSAGES AREA
+========================================================= */
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #d9d9d9;
+}
+
+.chat-view-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px;
+}
+
+.welcome-chat-view {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome-heading {
+  font-size: 28px;
+  color: #5f5f5f;
+  font-weight: 400;
+  line-height: 120%;
+  margin-bottom: 18px;
+}
+
+.welcome-subheading {
+  font-size: 20px;
+  color: #7a7a7a;
+  max-width: 700px;
+  line-height: 150%;
+  margin-bottom: 48px;
+}
+
+.topics-grid {
+  width: 100%;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.topics-grid button {
+  height: 84px;
+  border-radius: 20px;
+  border: 1px solid #bcbcbc;
+  background: #ececec;
+  color: #2140ff;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: left;
+  padding: 0 24px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.topics-grid button:hover {
+  transform: translateY(-2px);
+}
+
+.messages-list {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.message-bubble-wrapper {
+  width: 100%;
+  display: flex;
+}
+
+.message-bubble-wrapper.user {
+  justify-content: flex-end;
+}
+
+.message-bubble-wrapper.bot {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 75%;
+  padding: 18px 22px;
+  border-radius: 20px;
+  font-size: 17px;
+  line-height: 160%;
+}
+
+.message-bubble.user {
+  background: #2140ff;
+  color: white;
+}
+
+.message-bubble.bot {
+  background: white;
+  color: #333;
+}
+
+/* =========================================================
+   INPUT TOTALMENTE REFORMULADO (ALINHADO COM A IMAGEM)
+========================================================= */
+.chat-input-container {
+  padding: 24px 40px 34px;
+}
+
+.input-box-wrapper {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative; /* Base para o botão absoluto interno */
+  display: flex;
+  align-items: center;
+}
+
+.input-box-wrapper input {
+  width: 100%;
+  height: 72px;
+  border-radius: 24px;
+  border: 1px solid #bdbdbd;
+  background: #ececec;
+  padding: 0 80px 0 24px; /* Espaço na direita para o texto não ficar embaixo do ícone */
+  font-size: 20px;
+  color: #555;
+  outline: none;
+}
+
+.input-box-wrapper input::placeholder {
+  color: #7c7c7c;
+}
+
+/* BOTÃO ENVIAR CORRIGIDO (VAZADO E EMBUTIDO) */
+.send-message-btn {
+  position: absolute;
+  right: 20px; /* Alinha o ícone na extrema direita interna do input */
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent; /* Remove a caixa azul redonda anterior */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.send-message-btn:hover {
+  transform: scale(1.1); /* Efeito discreto de feedback no hover */
+}
+
+/* ÍCONE AJUSTADO EM TAMANHO PROPORCIONAL */
+.send-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  /* Filtro calibrado exatamente para a cor 0D2BF0 */
+  filter: invert(13%) sepia(95%) saturate(5947%) hue-rotate(234deg) brightness(96%) contrast(101%);
+}
+
+/* =========================================================
+   TELA DE BUSCA REESTRUTURADA (COM A BORDA BRANCA/CINZA)
+========================================================= */
+
+/* Mantemos o fundo padrão cinza claro na main para simular as bordas das imagens */
+.chat-main {
+  background: #d9d9d9; 
+}
+
+/* O container de busca agora se comporta como a chat-view-area original */
+.search-chats-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  
+  /* Margens externas idênticas ao layout do chat para gerar o efeito de "borda" */
+  margin: 40px; 
+  padding: 40px;
+  
+  /* Cor interna escura do container, com as bordas arredondadas da img 1 */
+  background: #1e2633; 
+  border-radius: 24px; 
+  box-sizing: border-box;
+  height: calc(100% - 80px); /* Desconta as margens superior e inferior */
+}
+
+/* Barra superior interna de Input da Busca */
+.search-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* Linha fina e discreta */
+  padding-bottom: 16px;
+  width: 100%;
+}
+
+/* Input de texto da busca */
+.search-header-bar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 400;
+  width: 100%;
+}
+
+/* Cor do placeholder */
+.search-header-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Botão de fechar (X) perfeitamente alinhado */
+.close-search-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.close-search-btn:hover {
+  color: #ffffff;
+}
+
+/* Centralização perfeita da pasta e textos */
+.search-empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Ícone da pasta cinza */
+.folder-icon-wrapper {
+  margin-bottom: 20px;
+}
+
+/* Texto principal */
+.search-empty-state h2 {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+}
+
+/* Subtexto entre parênteses */
+.search-empty-state p {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 15px;
+  font-weight: 400;
+  margin: 0;
+}
